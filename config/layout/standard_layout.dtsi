@@ -53,8 +53,10 @@
 #define L_FUN 7
 // Buttons layer
 #define L_BUT 8
+// Waiting room of the system layer: only one of its two keys is down
+#define L_ARM 9
 // Keyboard system layer
-#define L_SYS 9
+#define L_SYS 10
 
 // Behavior configuration
 // -----------------------------------------------------------------------------
@@ -74,6 +76,12 @@
 // lock layers by accident, on a quick re-press or through a second activation
 // key of the same layer. A board without the outermost thumb keys (k40, k4B),
 // like Corne, has no lock and holds SYS with the `COMBO_KEY_SYS` combo.
+//
+// SYS takes both outermost thumb keys: with a single one, a stray touch while
+// typing reached its Bluetooth, reset and bootloader keys. The first key holds
+// `L_ARM`, a see-through layer that only shows on the display that SYS waits
+// for the second one. The second key holds SYS, so the first can let go, and
+// tapping the first again locks SYS.
 
 // // // // // // // // // // // // // // // // // // // // // // // // // // // //
 // About layer-keys layout                                                       //
@@ -330,7 +338,7 @@
         &kp GRAVE,  &kp Q,     &kp W,     &kp E,     &kp R,    &kp T,         &kp LHYP,    &kp RHYP,  &kp Y,         &kp U,     &kp I,     &kp O,     &kp P,      &kp MINUS,
         &kp TAB,    LHM4(A),   LHM3(S),   LHM2(D),   LHM1(F),  &kp G,         &kp LMEH,    &kp RMEH,  &kp H,         RHM1(J),   RHM2(K),   RHM3(L),   RHM4(SEMI), &kp SQT,
         &globebslh, P_LB4_QWT, &kp X,     &kp C,     AS(V),    &kp B,         &kp HOME,    &kp PG_UP, &kp N,         &kp M,     &kp COMMA, &kp DOT,   P_RB4_QWT,  &hmr GLOBE EQUAL,
-                    &mo L_SYS, P_SF4_QWT, &mo L_NAV, &hll L_SYM RET, &hll L_MOU ESC, &kp END,     &kp PG_DN, &bspcmed, &hlr L_NUM SPACE,     &mo L_FUN, P_SF4_QWT,  &mo L_SYS
+                    &mo L_ARM, P_SF4_QWT, &mo L_NAV, &hll L_SYM RET, &hll L_MOU ESC, &kp END,     &kp PG_DN, &bspcmed, &hlr L_NUM SPACE,     &mo L_FUN, P_SF4_QWT,  &mo L_ARM
       )>;
       sensor-bindings = <&mouscrl SCRLDN SCRLUP &inc_dec_kp LS(LA(C_VOL_UP)) LS(LA(C_VOL_DN))>;
     };
@@ -356,7 +364,7 @@
         &kp GRAVE,  &kp Q,     &kp W,     &kp F,     &kp P,     &kp B,         &kp LHYP,    &kp RHYP,  &kp J,         &kp L,     &kp U,     &kp Y,     &kp SEMI,  &kp MINUS,
         &kp TAB,    LHM4(A),   LHM3(R),   LHM2(S),   LHM1(T),   &kp G,         &kp LMEH,    &kp RMEH,  &kp M,         RHM1(N),   RHM2(E),   RHM3(I),   RHM4(O),   &kp SQT,
         &globebslh, P_LB4_QWT, &kp X,     &kp C,     &kp D,     &kp V,         &kp HOME,    &kp PG_UP, &kp K,         &kp H,     &kp COMMA, &kp DOT,   P_RB4_QWT, &hmr GLOBE EQUAL,
-                    &mo L_SYS, P_SF4_QWT, &mo L_NAV, &hll L_SYM RET,  &hll L_MOU ESC, &kp END,     &kp PG_DN, &bspcmed, &hlr L_NUM SPACE,     &mo L_FUN, P_SF4_QWT, &mo L_SYS
+                    &mo L_ARM, P_SF4_QWT, &mo L_NAV, &hll L_SYM RET,  &hll L_MOU ESC, &kp END,     &kp PG_DN, &bspcmed, &hlr L_NUM SPACE,     &mo L_FUN, P_SF4_QWT, &mo L_ARM
       )>;
       sensor-bindings = <&mouscrl SCRLDN SCRLUP &inc_dec_kp LS(LA(C_VOL_UP)) LS(LA(C_VOL_DN))>;
     };
@@ -542,6 +550,21 @@
                             &molock,      &none,         &none,         &none,         &none,          &kp END,     &kp PG_DN, &none,          &none,         &none,         &none,         &molock
       )>;
       sensor-bindings = <&mouscrl SCRLDN SCRLUP &inc_dec_kp LS(LA(C_VOL_UP)) LS(LA(C_VOL_DN))>;
+    };
+
+    // Layer: SYSTEM, waiting for its second key
+    // Every other key falls through to the base layer. It has to sit below
+    // SYSTEM: while both keys are down both layers are active, and the display
+    // shows the topmost one.
+    SYSTEM_WAITING {
+      display-name = "System?";
+      bindings = <LAYER_ADAPTER(
+        &trans,    &trans, &trans, &trans, &trans, &trans,                         &trans, &trans, &trans, &trans, &trans, &trans,
+        &trans,    &trans, &trans, &trans, &trans, &trans, &trans,         &trans, &trans, &trans, &trans, &trans, &trans, &trans,
+        &trans,    &trans, &trans, &trans, &trans, &trans, &trans,         &trans, &trans, &trans, &trans, &trans, &trans, &trans,
+        &trans,    &trans, &trans, &trans, &trans, &trans, &trans,         &trans, &trans, &trans, &trans, &trans, &trans, &trans,
+                &mo L_SYS, &trans, &trans, &trans, &trans, &trans,         &trans, &trans, &trans, &trans, &trans, &mo L_SYS
+      )>;
     };
 
     // Layer: SYSTEM

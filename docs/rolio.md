@@ -315,7 +315,12 @@ Rolio.
 ![System layer layout](./images/rolio46-layer8-system.svg)
 
 **Activation:** ![System layer](./glyphs/cog-outline.svg) hold the outermost key
-of either thumb cluster; tap the other one to lock the layer.
+of one thumb cluster, then press the outermost key of the other. The first key
+alone only changes the layer name on the display to `System?`. The second key
+holds the layer, so the first one can let go; tap it again to lock the layer.
+
+One key is not enough on purpose: a stray touch while typing would reach the
+Bluetooth, reset and bootloader keys.
 
 The System layer is the only full-keyboard layer in this layout. I code it this
 way because it hosts several keys that act on the half of the keyboard where

@@ -353,7 +353,8 @@ parse_config:
     "&mo L_BUT": { t: *layer_but, type: "held" }
     "&hll L_BUT Z": { t: "Z", h: *layer_but, type: "held" }
     "&hlr L_BUT FSLH": { t: "/", s: "?", h: *layer_but, type: "held" }
-    # System layer
+    # System layer: the first of its two keys, and the one that holds it
+    "&mo L_ARM": { t: *layer_sys, type: "held" }
     "&mo L_SYS": { t: *layer_sys, type: "held" }
     # Alternative layout
     "&tog L_CMK": "$$mdi:keyboard-variant$$"
