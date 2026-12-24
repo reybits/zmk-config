@@ -36,10 +36,11 @@
 >   keys on the layers.
 > - **Thumbs.** Enter is on the left thumb, Backspace on the right (Shift
 >   makes it Delete). SYM, MOU, MED and NUM are held on Enter, Esc,
->   Backspace and Space; NAV, FUN, BUT and SYS have keys of their own.
+>   Backspace and Space; NAV, FUN and BUT have keys of their own, and SYS
+>   takes both outer thumbs.
 > - **Corne's thumbs** are the inner three of Rolio's five per half, so
->   both boards share them. Corne holds BUT on `Z` and `/`, gets SYS from a
->   combo of both outer thumbs and has no `&molock`.
+>   both boards share them. Corne holds BUT on `Z` and `/` and has no
+>   `&molock`.
 > - **Smaller changes**: `` ` `` and `⇥` swapped on the base layer, and `⏎`
 >   and `⇥` on Numbers; homerow mods `⌘ ⌥ ⌃ ⇧` from pinky to index; arrows
 >   and mouse movement one column inward, on `H J K L`; `G`+`H` sends Caps
